@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+
 const Education = () => {
   const education = [
     {
@@ -32,15 +34,18 @@ const Education = () => {
   const certifications = [
     {
       name: "Aha! Product Management Professional Certificate",
-      issuer: "Aha!"
+      issuer: "Aha!",
+      href: "/CertificateOfCompletion_Aha Product Management Professional Certificate.pdf"
     },
     {
       name: "Certified Scrum Product Owner (CSPO)",
-      issuer: "Scrum Alliance"
+      issuer: "Scrum Alliance",
+      href: "/CSPO.pdf"
     },
     {
       name: "PRINCE2 Practitioner",
-      issuer: "AXELOS / PeopleCert"
+      issuer: "AXELOS / PeopleCert",
+      href: "/PRINCE2 Practitioner.pdf"
     }
   ];
 
@@ -103,12 +108,23 @@ const Education = () => {
               {certifications.map((cert, index) => (
                 <div
                   key={index}
-                  className="bg-gray-900 rounded-lg p-6 border border-gray-700 hover:border-blue-500 transition-all duration-300 text-center"
+                  className="bg-gray-900 rounded-lg p-6 border border-gray-700 hover:border-blue-500 transition-all duration-300 text-center flex flex-col items-center gap-3"
                 >
-                  <h4 className="text-lg font-semibold text-white mb-2">
-                    {cert.name}
-                  </h4>
-                  <p className="text-sm text-blue-400">{cert.issuer}</p>
+                  <div>
+                    <h4 className="text-lg font-semibold text-white mb-1">
+                      {cert.name}
+                    </h4>
+                    <p className="text-sm text-blue-400">{cert.issuer}</p>
+                  </div>
+                  <Button asChild variant="outline" size="sm" className="mt-1">
+                    <a
+                      href={cert.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View Certificate
+                    </a>
+                  </Button>
                 </div>
               ))}
             </div>
