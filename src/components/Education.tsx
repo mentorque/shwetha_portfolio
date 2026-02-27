@@ -108,7 +108,7 @@ const Education = () => {
               {certifications.map((cert, index) => (
                 <div
                   key={index}
-                  className="bg-gray-900 rounded-lg p-6 border border-gray-700 hover:border-blue-500 transition-all duration-300 text-center flex flex-col items-center gap-3"
+                  className="bg-gray-900 rounded-lg p-6 border border-gray-700 hover:border-blue-500 transition-all duration-300 text-center flex flex-col justify-between items-center gap-3 h-full"
                 >
                   <div>
                     <h4 className="text-lg font-semibold text-white mb-1">

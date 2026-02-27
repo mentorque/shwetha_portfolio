@@ -2,6 +2,13 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Zap, Leaf } from "lucide-react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const Projects = () => {
   const projects = [
@@ -126,69 +133,98 @@ const Projects = () => {
           </p>
         </div>
 
-        <div className="relative">
-          <div className="grid md:grid-cols-1 max-w-3xl mx-auto gap-6">
-            {projects.map((project, index) => (
-              <Card key={index} className="card-gradient border-primary/20 shadow-elevated hover:shadow-lg transition-all group overflow-hidden h-full flex flex-col">
-                <CardHeader className="pb-4">
-                  <div className="flex items-start gap-4">
-                    <div className={`p-3 rounded-xl ${getGradientClasses(project.gradient)} text-white shadow-lg group-hover:scale-110 transition-transform`}>
-                      {project.icon}
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
-                        <Badge variant="secondary" className="text-xs">
-                          {project.category}
-                        </Badge>
-                        <span className="text-xs text-muted-foreground">{project.period} · {project.location}</span>
-                      </div>
-                      <h3 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-gradient transition-colors">
-                        {project.title}
-                      </h3>
-                    </div>
-                  </div>
-                </CardHeader>
-
-                <CardContent className="space-y-4 md:space-y-6 flex-grow flex flex-col px-4 md:px-6">
-                  <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
-                    {project.description}
-                  </p>
-
-                  <div className="space-y-3">
-                    <h4 className="text-sm font-semibold text-foreground mb-3">Key Achievements</h4>
-                    {project.achievements.map((achievement, achIndex) => (
-                      <div key={achIndex} className="flex gap-3 p-3 bg-background/50 rounded-lg border border-primary/10">
-                        <div className="flex-shrink-0 mt-0.5">
-                          <div className="w-6 h-6 bg-primary/20 rounded-full flex items-center justify-center">
-                            <Zap className="w-3 h-3 text-primary" />
-                          </div>
+        <div className="relative max-w-3xl mx-auto">
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent>
+              {projects.map((project, index) => (
+                <CarouselItem key={index}>
+                  <Card className="card-gradient border-primary/20 shadow-elevated hover:shadow-lg transition-all group overflow-hidden h-full flex flex-col">
+                    <CardHeader className="pb-4">
+                      <div className="flex items-start gap-4">
+                        <div
+                          className={`p-3 rounded-xl ${getGradientClasses(
+                            project.gradient
+                          )} text-white shadow-lg group-hover:scale-110 transition-transform`}
+                        >
+                          {project.icon}
                         </div>
-                        <div>
-                          <div className="text-primary font-semibold text-sm">
-                            {achievement.metric}
+                        <div className="flex-1">
+                          <div className="flex items-center justify-between mb-2 flex-wrap gap-2">
+                            <Badge variant="secondary" className="text-xs">
+                              {project.category}
+                            </Badge>
+                            <span className="text-xs text-muted-foreground">
+                              {project.period} · {project.location}
+                            </span>
                           </div>
-                          <p className="text-xs text-muted-foreground">
-                            {achievement.description}
-                          </p>
+                          <h3 className="text-xl md:text-2xl font-bold text-foreground group-hover:text-gradient transition-colors">
+                            {project.title}
+                          </h3>
                         </div>
                       </div>
-                    ))}
-                  </div>
+                    </CardHeader>
 
-                  <div className="flex-grow">
-                    <h4 className="text-sm font-semibold text-foreground mb-3">Tools Used</h4>
-                    <div className="flex flex-wrap gap-2 min-h-[60px]">
-                      {project.technologies.map((tech, techIndex) => (
-                        <Badge key={techIndex} variant="outline" className="text-xs">
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                    <CardContent className="space-y-4 md:space-y-6 flex-grow flex flex-col px-4 md:px-6">
+                      <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                        {project.description}
+                      </p>
+
+                      <div className="space-y-3">
+                        <h4 className="text-sm font-semibold text-foreground mb-3">
+                          Key Achievements
+                        </h4>
+                        {project.achievements.map((achievement, achIndex) => (
+                          <div
+                            key={achIndex}
+                            className="flex gap-3 p-3 bg-background/50 rounded-lg border border-primary/10"
+                          >
+                            <div className="flex-shrink-0 mt-0.5">
+                              <div className="w-6 h-6 bg-primary/20 rounded-full flex items-center justify-center">
+                                <Zap className="w-3 h-3 text-primary" />
+                              </div>
+                            </div>
+                            <div>
+                              <div className="text-primary font-semibold text-sm">
+                                {achievement.metric}
+                              </div>
+                              <p className="text-xs text-muted-foreground">
+                                {achievement.description}
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex-grow">
+                        <h4 className="text-sm font-semibold text-foreground mb-3">
+                          Tools Used
+                        </h4>
+                        <div className="flex flex-wrap gap-2 min-h-[60px]">
+                          {project.technologies.map((tech, techIndex) => (
+                            <Badge
+                              key={techIndex}
+                              variant="outline"
+                              className="text-xs"
+                            >
+                              {tech}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="left-0" />
+            <CarouselNext className="right-0" />
+          </Carousel>
         </div>
 
         {/* Call to Action */}
