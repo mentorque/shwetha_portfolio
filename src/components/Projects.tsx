@@ -6,23 +6,106 @@ import { Zap, Leaf } from "lucide-react";
 const Projects = () => {
   const projects = [
     {
-      title: "Sunflower Recycling – Integrated Business Plan",
-      description: "Secured government grants and workforce expansion opportunities by identifying partnership prospects and delivering an integrated business plan, B2B marketing framework, and social media strategy using Trello and Canva.",
+      title: "Children’s Grief Centre – Social Impact Campaign",
+      description:
+        "Led a social media and awareness campaign for the Children’s Grief Centre during Children’s Bereavement Week, raising €5,000 to support grieving children in Limerick, Ireland and strengthening the organisation’s online presence.",
+      icon: <Zap className="w-8 h-8" />,
+      achievements: [
+        {
+          metric: "€5,000 Raised for Children",
+          description:
+            "Delivered a focused campaign that raised €5,000 to support grieving children, enabling the organisation to hire additional staff and begin reducing a 227-child waiting list."
+        },
+        {
+          metric: "Doubled Key Post Reach",
+          description:
+            "Used daily analytics-driven adjustments to content formats (posts, videos, infographics) to double reach on key posts and increase engagement throughout Children’s Bereavement Week."
+        },
+        {
+          metric: "Community & Stakeholder Engagement",
+          description:
+            "Coordinated with local influencers and businesses, including a 'wear purple' initiative, to boost participation and build long-term community awareness of childhood grief."
+        }
+      ],
+      technologies: [
+        "Monday.com",
+        "Gantt Charts",
+        "Social Media Analytics",
+        "Content Planning",
+        "Stakeholder Coordination"
+      ],
+      category: "Academic Project",
+      gradient: "from-purple-500 to-pink-500",
+      period: "2024",
+      location: "Ireland"
+    },
+    {
+      title: "Sunflower Recycling – Integrated Growth Plan",
+      description:
+        "Addressed weak branding, funding instability, and lack of structure for a social enterprise by designing a concise business plan, B2B marketing strategy, and social media plan to support growth and hiring.",
       icon: <Leaf className="w-8 h-8" />,
       achievements: [
         {
-          metric: "Government Grants & Partnerships",
-          description: "Identified partnership prospects and delivered an integrated business plan to secure government grants and workforce expansion opportunities."
+          metric: "Structured Business & Funding Plan",
+          description:
+            "Developed a clear mission, operational model, and market analysis to streamline planning and strengthen funding pitches."
         },
         {
-          metric: "B2B Marketing & Social Media Strategy",
-          description: "Delivered B2B marketing framework and social media strategy using Trello and Canva for structured execution."
+          metric: "Client Growth & Community Engagement",
+          description:
+            "Designed a B2B marketing strategy and social media plan to grow the client base and improve community engagement, targeting an increase from 27 to 38 part-time hires."
+        },
+        {
+          metric: "Grant Pipeline & Task Management",
+          description:
+            "Curated funding sources and a grant application guide to reduce administrative effort and managed delivery using Trello for improved team efficiency."
         }
       ],
-      technologies: ["Trello", "Canva", "Business Planning", "B2B Marketing", "Stakeholder Mapping"],
+      technologies: [
+        "Trello",
+        "Canva",
+        "Business Planning",
+        "B2B Marketing",
+        "Grant Research",
+        "Stakeholder Mapping"
+      ],
       category: "Academic Project",
       gradient: "from-green-500 to-emerald-500",
       period: "Jan 2024 – April 2024",
+      location: "Ireland"
+    },
+    {
+      title: "NextGen FinTech App – Capstone Project",
+      description:
+        "Developed a business plan for a FinTech firm launching a NextGen app for millennials and Gen Z, combining AI, DeFi, and gamified financial education to improve savings, investments, and financial literacy.",
+      icon: <Zap className="w-8 h-8" />,
+      achievements: [
+        {
+          metric: "Market Gap Analysis",
+          description:
+            "Identified unmet needs around financial literacy, savings discipline, and engagement for younger users in a competitive FinTech landscape."
+        },
+        {
+          metric: "Scalable Product Strategy",
+          description:
+            "Outlined an architecture and feature roadmap that supports scalability, compliance considerations, and iterative product releases."
+        },
+        {
+          metric: "Regulatory & Risk Considerations",
+          description:
+            "Assessed regulatory, competitive, and operational risks for AI and DeFi features, defining mitigations and positioning the app as a compliant, future-ready solution."
+        }
+      ],
+      technologies: [
+        "Business Model Design",
+        "Market Research",
+        "AI & DeFi Concepts",
+        "Gamification",
+        "Go-to-Market Planning"
+      ],
+      category: "Capstone Project",
+      gradient: "from-blue-500 to-cyan-500",
+      period: "2024",
       location: "Ireland"
     }
   ];
@@ -36,10 +119,10 @@ const Projects = () => {
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-16">
           <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-white">
-            Academic <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Project</span>
+            Academic <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Projects</span>
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Delivered as part of M.Sc. in Project Management—combining business planning, partnership development, and execution tools.
+            Three academic projects combining social impact, social enterprise growth, and FinTech innovation as part of M.Sc. in Project Management.
           </p>
         </div>
 

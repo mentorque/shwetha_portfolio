@@ -29,16 +29,31 @@ const Education = () => {
     }
   ];
 
+  const certifications = [
+    {
+      name: "Aha! Product Management Professional Certificate",
+      issuer: "Aha!"
+    },
+    {
+      name: "Certified Scrum Product Owner (CSPO)",
+      issuer: "Scrum Alliance"
+    },
+    {
+      name: "PRINCE2 Practitioner",
+      issuer: "AXELOS / PeopleCert"
+    }
+  ];
+
   return (
     <section id="education" className="py-20 bg-gray-800">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Education & Volunteering
+            Education, Certifications & Volunteering
           </h2>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto">
             M.Sc. in Project Management from UCD Smurfit, Ireland, and B.Com from University of Delhi. 
-            Active volunteer with PMI Ireland Chapter.
+            Certified in product management and project management best practices, and an active volunteer with PMI Ireland Chapter.
           </p>
         </div>
 
@@ -80,6 +95,24 @@ const Education = () => {
               </div>
             </div>
           ))}
+
+          {/* Certifications */}
+          <div className="mt-8">
+            <h3 className="text-2xl font-bold text-white mb-6 text-center">Certifications</h3>
+            <div className="grid md:grid-cols-3 gap-6">
+              {certifications.map((cert, index) => (
+                <div
+                  key={index}
+                  className="bg-gray-900 rounded-lg p-6 border border-gray-700 hover:border-blue-500 transition-all duration-300 text-center"
+                >
+                  <h4 className="text-lg font-semibold text-white mb-2">
+                    {cert.name}
+                  </h4>
+                  <p className="text-sm text-blue-400">{cert.issuer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
 
           {/* Volunteering */}
           <div className="mt-8">
